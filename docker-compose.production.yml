@@ -1,0 +1,46 @@
+# Docker Compose override for production
+# Use: docker-compose -f docker-compose.yml -f docker-compose.production.yml up
+version: '3.8'
+
+services:
+  api:
+    environment:
+      - DEBUG=false
+      - LOG_LEVEL=WARNING
+      - ENVIRONMENT=production
+      # In production, SECRET_KEY should be set via environment variable or secrets
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+          cpus: '0.5'
+        reservations:
+          memory: 256M
+          cpus: '0.25'
+    # Remove volume mounts in production for security
+    volumes:
+      - ./logs:/app/logs:rw
+    
+  mongo:
+    # In production, don't expose MongoDB port to host
+    ports: []
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'
+    # Enable authentication and security features
+    command: ["mongod", "--auth", "--bind_ip_all"]
+    
+  mongo-express:
+    # In production, you might want to disable mongo-express or secure it more
+    # Uncomment to disable:
+    # profiles: ["debug"]
+    environment:
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=secure-production-password-change-me

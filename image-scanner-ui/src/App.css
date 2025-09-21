@@ -1,0 +1,19 @@
+/* Clean, modern styling for AI Image Scanner application */
+/* Professional color scheme with good contrast for viewing scan results */
+
+.App {
+  /* Main application layout with header and content areas */
+}
+
+.app-header {
+  /* Header with navigation - dark background, white text */
+  /* Flexbox layout for title and navigation links */
+}
+
+.nav-link {
+  /* Navigation link styling - hover effects, spacing */
+}
+
+.main-content {
+  /* Main content area with proper padding and max-width */
+}

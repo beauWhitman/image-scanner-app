@@ -1,0 +1,21 @@
+# Essential dependencies for image scanning application only
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+pymongo
+opencv-python-headless
+pillow
+torch
+torchvision
+transformers
+python-multipart
+pytest
+httpx
+motor
+numpy
+easyocr
+timm
+pydantic[email]
+pydantic-settings
+python-dotenv
+psutil
+pytest-asyncio

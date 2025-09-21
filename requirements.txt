@@ -1,2 +1,36 @@
-fastapi
-uvicorn[standard]
+# Essential dependencies for image scanning application only
+# Core FastAPI and web server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+python-multipart
+
+# Database operations
+pymongo
+motor
+
+# Image processing and ML
+opencv-python-headless
+pillow
+torch
+torchvision
+transformers
+numpy
+easyocr
+timm
+
+# Data validation and configuration
+pydantic[email]
+pydantic-settings
+python-dotenv
+
+# System monitoring
+psutil
+
+# Testing
+pytest
+pytest-asyncio
+httpx
+
+# Additional utilities
+pyyaml
+requests

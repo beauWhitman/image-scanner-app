@@ -1,0 +1,8 @@
+# Development and testing dependencies
+pytest
+pytest-asyncio
+httpx
+pytest-cov
+black
+flake8
+mypy

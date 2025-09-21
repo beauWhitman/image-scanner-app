@@ -1,0 +1,74 @@
+# Docker compose for image scanning API with MongoDB
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: image_scanner_api
+    ports:
+      - "8000:8000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017
+      - DATABASE_NAME=imagescans
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - scanner_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+  mongo:
+    # MongoDB for storing scan results and images
+    image: mongo:7.0
+    container_name: image_scanner_mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      - MONGO_INITDB_DATABASE=imagescans
+    volumes:
+      - mongo_data:/data/db
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+    networks:
+      - scanner_network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  mongo-express:
+    # Web-based MongoDB admin interface
+    image: mongo-express:1.0.2
+    container_name: image_scanner_admin
+    restart: unless-stopped
+    ports:
+      - "8081:8081"
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongo
+      - ME_CONFIG_MONGODB_PORT=27017
+      - ME_CONFIG_MONGODB_URL=mongodb://mongo:27017/
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=scanner123
+    depends_on:
+      mongo:
+        condition: service_healthy
+    networks:
+      - scanner_network
+
+volumes:
+  mongo_data:
+    name: image_scanner_data
+
+networks:
+  scanner_network:
+    name: image_scanner_network
+    driver: bridge

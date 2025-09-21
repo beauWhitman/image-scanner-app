@@ -1,0 +1,28 @@
+# Docker Compose override for development
+# Use: docker-compose -f docker-compose.yml -f docker-compose.dev.yml up
+version: '3.8'
+
+services:
+  api:
+    environment:
+      - DEBUG=true
+      - LOG_LEVEL=DEBUG
+      - ENVIRONMENT=development
+      - SECRET_KEY=development-secret-key-not-for-production
+    volumes:
+      - ./app:/app/app:delegated
+      - ./tests:/app/tests:delegated
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    
+  mongo:
+    # In development, expose additional ports for debugging
+    ports:
+      - "27017:27017"
+      - "27018:27018"  # Additional port for debugging
+    volumes:
+      - ./mongo-dev-data:/data/db  # Use local directory in dev
+      
+  mongo-express:
+    environment:
+      - ME_CONFIG_BASICAUTH_USERNAME=dev
+      - ME_CONFIG_BASICAUTH_PASSWORD=dev123

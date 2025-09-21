@@ -1,0 +1,18 @@
+# Core API dependencies
+fastapi
+uvicorn[standard]
+motor
+pymongo
+
+# Computer vision and ML dependencies
+opencv-python-headless
+pillow
+torch
+torchvision
+transformers
+
+# Additional ML utilities (optional)
+numpy
+scipy
+scikit-learn
+matplotlib
